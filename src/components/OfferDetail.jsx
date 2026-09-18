@@ -1,6 +1,8 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import './OfferDetail.css';
+const nepalasproductions = '/offers/nepalasproductions.jpeg';
+const advertisement = '/offers/advertisement.jpeg';
 
 function setSeoMeta({ title, description, url, image }) {
   document.title = title;
@@ -71,7 +73,7 @@ For Nepali filmmakers, this means structure and access to a wide technical netwo
     title: 'International Production Fixer in Nepal',
     tag: 'You Bring the Project. We Help You Make Nepal Work',
     desc: 'Full production fixing and local production management in Nepal for international film, documentary, and commercial crews.',
-    image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80',
+    image: nepalasproductions,
     fullDescription: `Nepal is an extraordinary location for film and production, with diverse landscapes, rich culture, and competitive production costs. However, navigating permits, crew coordination, location logistics, and cultural protocols requires local expertise.
 
 We handle all aspects of production fixing and local management for international productions, ensuring your shoot runs smoothly and captures the best of what Nepal has to offer.`,
@@ -96,7 +98,7 @@ We handle all aspects of production fixing and local management for internationa
     title: 'Advertisement & Commercial Production in Nepal',
     tag: 'Commercials That Look Like the Budget Was Bigger.',
     desc: 'Commercial and brand film production in Nepal for local and international brands and agencies.',
-    image: 'https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?w=800&q=80',
+    image: advertisement,
     fullDescription: `Our commercial work spans TV commercials, digital ads, brand and corporate films, campaign and social content, product films, and commercial photography. We handle concept refinement, casting, locations, shoot production, and multi-format delivery for broadcast, social, and vertical media.\n\nWe work directly with brands who need creative development as well as production, and alongside agencies who already have the concept and need a dependable team on the ground to execute it.`,
     capabilities: [
       'TV commercials and brand films',

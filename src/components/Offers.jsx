@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import './Offers.css';
 
 const localFilmProductionImage = '/offers/film-production.jpeg';
-const nepalasproduction = '/offers/nepalas_production.png';
+const nepalasproduction = '/offers/nepalasproduction.jpeg';
+const advertisement = '/offers/advertisement.jpeg';
+const rekhi = '/offers/rekhi.jpeg';
 
 const offersData = [
 
@@ -21,7 +23,7 @@ const offersData = [
     title: 'Nepal as a Production Destination',
     tag: 'You Bring the Project. We Help You Make Nepal Work',
     desc: 'Full production fixing and local production management for international film, documentary, commercial, and music productions in Nepal.',
-    image:  nepalasproduction
+    image:  nepalasproduction,
   },
   {
     id: 3,
@@ -29,7 +31,7 @@ const offersData = [
     title: 'Advertisement and TV Commercial',
     tag: 'Commercials That Look Like the Budget Was Bigger.',
     desc: 'We produce commercials, brand films, corporate and promotional content, and campaign films as a brand\'s production partner or an agency\'s execution arm.',
-    image: 'https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?w=600&h=400&fit=crop'
+    image: advertisement
   },
   {
     id: 4,
@@ -109,7 +111,7 @@ const offersData = [
     title: 'Location Scout & Recce',
     tag: 'A Country That Doesn\'t Repeat Its Scenery.',
     desc: 'We scout and manage locations across Nepal — from Kathmandu Valley\'s architecture to the high Himalaya of Everest and Annapurna, the sacred plains of Lumbini, and the mountain, hill, and village settings in between — for productions that need more than a postcard view.',
-    image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&h=400&fit=crop'
+    image: rekhi
   },
   {
     id: 14,
