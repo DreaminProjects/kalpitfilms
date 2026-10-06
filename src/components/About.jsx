@@ -290,6 +290,7 @@ export default function About() {
                     </ul>
                   </div>
                 )}
+                // This sections presents why to chhoose us for the selected capability. It is only shown if there are items in the whyChooseUs array of the active capability.
 
                 {activeCap.whyChooseUs.length > 0 && (
                   <div className="capability-modal-section">
@@ -308,6 +309,7 @@ export default function About() {
 
         <div className="film-divider"></div>
 
+
         {/* 2. Director Spotlight Section */}
         <div className="director-spotlight-v2 animate-fade-in">
           <div className="director-image-wrapper-v2">
@@ -323,9 +325,9 @@ export default function About() {
           <div className="director-info-v2">
             <span className="director-title-label-v2">Founder & CEO</span>
             <h3 className="director-name-v2">Amit Pokhrel</h3>
-            <p className="director-quote-v2">
+            {/* <p className="director-quote-v2">
               "Cinema is not just a combination of sound and light; it is a translation of dreams into physical frames. We look at Kathmandu valleys and Annapurna peaks as natural canvases for stories."
-            </p>
+            </p> */}
             <p className="director-bio-v2">
               Amit has spent over 12 years directing independent shorts and award-winning documentaries. He founded Kalpit Films to build a dedicated film studio in Kathmandu that balances local heritage with global high-contrast cinematographic excellence.
             </p>
