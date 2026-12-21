@@ -204,44 +204,74 @@ const galleryPhotos = [
   }
 ];
 
-export default function Gallery() {
+const CATEGORY_LABELS = { bts: 'Behind the Scenes', pictures: 'Pictures' };
+
+export default function Gallery({ content }) {
   const [activePhoto, setActivePhoto] = useState(null);
   const [activeCategory, setActiveCategory] = useState('bts');
 
+  // CMS items override the built-in photos; subtitle is the category/tab
+  // (built-in values "bts" and "pictures" keep their labels, any other
+  // subtitle becomes its own tab). No subtitle = "pictures".
+  const cmsPhotos = (content?.items || [])
+    .filter((item) => item.imageUrl)
+    .map((item) => {
+      const rawCategory = (item.subtitle || 'pictures').trim();
+      const category = rawCategory.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'pictures';
+      return {
+        id: item.id,
+        image: item.imageUrl,
+        caption: item.title || item.body || '',
+        category,
+        categoryLabel: CATEGORY_LABELS[category] || rawCategory,
+      };
+    });
+  const photos = cmsPhotos.length
+    ? cmsPhotos
+    : galleryPhotos.map((photo) => ({ ...photo, categoryLabel: CATEGORY_LABELS[photo.category] }));
+  const categories = [...new Map(photos.map((photo) => [photo.category, photo.categoryLabel])).entries()]
+    .map(([value, label]) => ({ value, label }));
+
   useEffect(() => {
     const handleSetTab = (e) => {
-      if (e.detail === 'bts' || e.detail === 'pictures') {
+      if (categories.some((category) => category.value === e.detail)) {
         setActiveCategory(e.detail);
       }
     };
     window.addEventListener('set-gallery-tab', handleSetTab);
     return () => window.removeEventListener('set-gallery-tab', handleSetTab);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categories.map((category) => category.value).join(',')]);
 
-  const filteredPhotos = galleryPhotos.filter(photo => photo.category === activeCategory);
+  useEffect(() => {
+    if (categories.length && !categories.some((category) => category.value === activeCategory)) {
+      setActiveCategory(categories[0].value);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categories.map((category) => category.value).join(','), activeCategory]);
+
+  const filteredPhotos = photos.filter(photo => photo.category === activeCategory);
 
   return (
     <section id="gallery" className="section gallery-v2">
       <div className="container">
         <div className="section-title-wrapper">
-          <span className="section-subtitle">Set Stills</span>
-          <h2 className="section-title">Behind the Scenes</h2>
+          <span className="section-subtitle">{content?.eyebrow || 'Set Stills'}</span>
+          <h2 className="section-title">{content?.title || 'Behind the Scenes'}</h2>
+          {content?.body && <p className="cms-section-body">{content.body}</p>}
         </div>
 
         {/* Gallery Filter Tabs */}
         <div className="gallery-tabs-v2">
-          <button 
-            className={`gallery-tab-btn-v2 ${activeCategory === 'bts' ? 'active' : ''}`}
-            onClick={() => setActiveCategory('bts')}
-          >
-            Behind the Scenes
-          </button>
-          <button 
-            className={`gallery-tab-btn-v2 ${activeCategory === 'pictures' ? 'active' : ''}`}
-            onClick={() => setActiveCategory('pictures')}
-          >
-            Pictures
-          </button>
+          {categories.map((category) => (
+            <button
+              key={category.value}
+              className={`gallery-tab-btn-v2 ${activeCategory === category.value ? 'active' : ''}`}
+              onClick={() => setActiveCategory(category.value)}
+            >
+              {category.label}
+            </button>
+          ))}
         </div>
 
         <div className="gallery-grid-v2" key={activeCategory}>

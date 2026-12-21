@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Offers.css';
+import { isSafeUrl } from '../lib/websiteContent.js';
 
 const localFilmProductionImage = '/offers/film-production.jpeg';
 const nepalasproduction = '/offers/nepalasproduction.jpeg';
@@ -131,29 +132,57 @@ const offersData = [
   },
 ];
 
-export default function Offers() {
+export default function Offers({ content }) {
   const navigate = useNavigate();
 
-  const handleOfferClick = (slug) => {
-    navigate(`/offer/${slug}`);
+  // CMS items override the built-in offers (subtitle = tag, body = description).
+  // linkUrl may be an offer slug ("film-production"), a site path
+  // ("/offer/film-production") or a full external URL.
+  const cmsOffers = (content?.items || [])
+    .filter((item) => item.title)
+    .map((item, index) => ({
+      id: item.id,
+      title: item.title,
+      tag: item.subtitle || '',
+      desc: item.body || '',
+      image: item.imageUrl || offersData[index % offersData.length].image,
+      linkUrl: item.linkUrl || '',
+      linkLabel: item.linkLabel || '',
+    }));
+  const offers = cmsOffers.length
+    ? cmsOffers
+    : offersData.map((item) => ({ ...item, linkUrl: item.slug, linkLabel: '' }));
+
+  const handleOfferClick = (linkUrl) => {
+    if (!linkUrl || !isSafeUrl(linkUrl)) return;
+    if (/^(https?:|mailto:|tel:)/i.test(linkUrl)) {
+      window.open(linkUrl, '_blank', 'noopener,noreferrer');
+    } else if (linkUrl.startsWith('/')) {
+      navigate(linkUrl);
+    } else if (linkUrl.startsWith('#')) {
+      document.getElementById(linkUrl.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate(`/offer/${linkUrl.replace(/^offer\//, '')}`);
+    }
   };
 
   return (
     <section id="offers" className="offers-section-v2">
       <div className="container">
         <div className="offers-header-v2">
-          <span className="offers-subtitle-v2">Capabilities</span>
-          <h2 className="offers-title-main-v2">What We Offer</h2>
+          <span className="offers-subtitle-v2">{content?.eyebrow || 'Capabilities'}</span>
+          <h2 className="offers-title-main-v2">{content?.title || 'What We Offer'}</h2>
           <div className="offers-header-line-v2"></div>
+          {content?.body && <p className="cms-section-body">{content.body}</p>}
         </div>
 
         <div className="offers-grid-v2">
-          {offersData.map((item) => (
+          {offers.map((item) => (
             <div
               key={item.id}
               className="offer-card-v2"
-              onClick={() => handleOfferClick(item.slug)}
-              style={{ cursor: 'pointer' }}
+              onClick={() => handleOfferClick(item.linkUrl)}
+              style={{ cursor: item.linkUrl ? 'pointer' : 'default' }}
             >
               <div className="offer-image-wrapper-v2">
                 <img src={item.image} alt={`${item.title} - Kalpit Films Production Service`} loading="lazy" decoding="async" className="offer-img-v2" />
@@ -163,6 +192,7 @@ export default function Offers() {
                 <span className="offer-tag-v2">{item.tag}</span>
                 <h3 className="offer-title-v2">{item.title}</h3>
                 <p className="offer-desc-v2">{item.desc}</p>
+                {item.linkLabel && <span className="cms-card-link-label">{item.linkLabel}</span>}
               </div>
             </div>
           ))}

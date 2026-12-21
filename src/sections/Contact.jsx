@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import './Contact.css';
+import { isSafeUrl } from '../lib/websiteContent.js';
 
-export default function Contact() {
+export default function Contact({ content }) {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -15,6 +16,23 @@ export default function Contact() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+
+  // CMS items override the detail rows (title = label, subtitle/body = value,
+  // optional linkUrl wraps the value). Eyebrow/title/body override the header
+  // and intro paragraph. The form itself is never CMS-driven.
+  const cmsDetails = (content?.items || [])
+    .filter((item) => item.title || item.subtitle || item.body)
+    .map((item) => ({
+      id: item.id,
+      label: item.title || '',
+      value: item.subtitle || item.body || '',
+      extra: item.subtitle && item.body ? item.body : '',
+      linkUrl: item.linkUrl || '',
+    }));
+  const bodyParagraphs = (content?.body || '')
+    .split(/\n{2,}/)
+    .map((part) => part.trim())
+    .filter(Boolean);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -70,8 +88,8 @@ export default function Contact() {
         
         {/* Title */}
         <div className="section-title-wrapper">
-          <span className="section-subtitle">Reach Us</span>
-          <h1 className="section-title">Let&apos;s Talk About What You&apos;re Making.</h1>
+          <span className="section-subtitle">{content?.eyebrow || 'Reach Us'}</span>
+          <h1 className="section-title">{content?.title || "Let's Talk About What You're Making."}</h1>
         </div>
 
         <div className="contact-grid-v2">
@@ -79,27 +97,74 @@ export default function Contact() {
           <div className="contact-info-v2">
             <h3 className="contact-heading-v2">Start a Project</h3>
             <div className="contact-desc-block-v2">
-              <p className="contact-desc-v2">
-                Whether you need a production partner or want to collaborate on something we're building, this is where it starts. Tell us what you're making, your timeline, and where you're based, and we'll follow up directly. International teams: share your shoot dates early — permits and locations in Nepal need lead time. Looking to collaborate, invest, or join a Kalpit Films production instead? Let us know that too — we'll route it to the right person.
-              </p>
+              {bodyParagraphs.length ? (
+                bodyParagraphs.map((paragraph) => (
+                  <p key={paragraph} className="contact-desc-v2">{paragraph}</p>
+                ))
+              ) : (
+                <p className="contact-desc-v2">
+                  Whether you need a production partner or want to collaborate on something we're building, this is where it starts. Tell us what you're making, your timeline, and where you're based, and we'll follow up directly. International teams: share your shoot dates early — permits and locations in Nepal need lead time. Looking to collaborate, invest, or join a Kalpit Films production instead? Let us know that too — we'll route it to the right person.
+                </p>
+              )}
             </div>
+            {isSafeUrl(content?.imageUrl) && (
+              <img className="cms-block-image" src={content.imageUrl} alt={content.title || ''} loading="lazy" decoding="async" />
+            )}
 
             <div className="details-list-v2">
-              <div className="details-item-v2">
-                <h4 className="details-lbl-v2">Studio Address</h4>
-                <p className="details-val-v2">Lazimpat Road, Kathmandu 44600, Nepal</p>
-              </div>
+              {cmsDetails.length ? (
+                cmsDetails.map((detail) => (
+                  <div key={detail.id} className="details-item-v2">
+                    {detail.label && <h4 className="details-lbl-v2">{detail.label}</h4>}
+                    <p className="details-val-v2">
+                      {detail.linkUrl && isSafeUrl(detail.linkUrl) ? (
+                        <a
+                          href={detail.linkUrl}
+                          {...(/^https?:\/\//i.test(detail.linkUrl)
+                            ? { target: '_blank', rel: 'noopener noreferrer' }
+                            : {})}
+                        >
+                          {detail.value}
+                        </a>
+                      ) : (
+                        detail.value
+                      )}
+                    </p>
+                    {detail.extra && <p className="details-val-v2">{detail.extra}</p>}
+                  </div>
+                ))
+              ) : (
+                <>
+                  <div className="details-item-v2">
+                    <h4 className="details-lbl-v2">Studio Address</h4>
+                    <p className="details-val-v2">Lazimpat Road, Kathmandu 44600, Nepal</p>
+                  </div>
 
-              <div className="details-item-v2">
-                <h4 className="details-lbl-v2">Production Desk</h4>
-                <p className="details-val-v2">contact@kalpitfilms.com</p>
-              </div>
+                  <div className="details-item-v2">
+                    <h4 className="details-lbl-v2">Production Desk</h4>
+                    <p className="details-val-v2">contact@kalpitfilms.com</p>
+                  </div>
 
-              <div className="details-item-v2">
-                <h4 className="details-lbl-v2">Call Studio</h4>
-                <p className="details-val-v2">+977 9846967698</p>
-              </div>
+                  <div className="details-item-v2">
+                    <h4 className="details-lbl-v2">Call Studio</h4>
+                    <p className="details-val-v2">+977 9846967698</p>
+                  </div>
+                </>
+              )}
             </div>
+            {content?.linkLabel && isSafeUrl(content.linkUrl) && (
+              <p>
+                <a
+                  className="cms-block-link"
+                  href={content.linkUrl}
+                  {...(/^https?:\/\//i.test(content.linkUrl)
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                >
+                  {content.linkLabel}
+                </a>
+              </p>
+            )}
 
             <div className="details-item-v2">
               <h4 className="details-lbl-v2">Explore More</h4>

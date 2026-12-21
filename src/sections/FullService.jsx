@@ -1,4 +1,5 @@
 import React from 'react';
+import { isSafeUrl } from '../lib/websiteContent.js';
 
 const whatWeDo = [
   'Commercials & Brand Films — TV spots, digital ad campaigns, product films, and social-first branded content built around a client\'s campaign objectives.',
@@ -39,24 +40,44 @@ const strengths = [
   'Experience working directly with international agencies and brand teams'
 ];
 
-export default function FullService() {
+export default function FullService({ content }) {
+  // CMS items override the pipeline steps; eyebrow/title/body override the
+  // header and intro. Everything else keeps its built-in content.
+  const cmsSteps = (content?.items || [])
+    .filter((item) => item.title)
+    .map((item) => ({ title: item.title, text: item.body || item.subtitle || '' }));
+  const pipeline = cmsSteps.length ? cmsSteps : howWeWork;
+  const bodyParagraphs = (content?.body || '')
+    .split(/\n{2,}/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+
   return (
     <section id="full-service" className="full-service-section">
       <div className="container full-service-container">
         <div className="offers-header-v2 full-service-header">
-          <span className="offers-subtitle-v2">Production Services</span>
-          <h1 className="offers-title-main-v2 full-service-title">Every Stage. One Team.</h1>
+          <span className="offers-subtitle-v2">{content?.eyebrow || 'Production Services'}</span>
+          <h1 className="offers-title-main-v2 full-service-title">{content?.title || 'Every Stage. One Team.'}</h1>
           <div className="offers-header-line-v2"></div>
         </div>
 
         <div className="full-service-intro">
-          <h3>Your Production Partner for Global Stories, Shot in Nepal</h3>
-          <p>
-            International brands and agencies are increasingly looking beyond familiar filming hubs for something more distinctive — and Nepal delivers it. Kalpit Films is a full-service production house built to give global clients a single, dependable partner for every kind of visual project, from commercials and branded content to documentaries, corporate films, and long-form narrative work.
-          </p>
-          <p>
-            Whatever the genre, our job is the same: turn your creative vision into a finished production that meets international standards, without the friction of coordinating unfamiliar local logistics on your own.
-          </p>
+          {bodyParagraphs.length ? (
+            bodyParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+          ) : (
+            <>
+              <h3>Your Production Partner for Global Stories, Shot in Nepal</h3>
+              <p>
+                International brands and agencies are increasingly looking beyond familiar filming hubs for something more distinctive — and Nepal delivers it. Kalpit Films is a full-service production house built to give global clients a single, dependable partner for every kind of visual project, from commercials and branded content to documentaries, corporate films, and long-form narrative work.
+              </p>
+              <p>
+                Whatever the genre, our job is the same: turn your creative vision into a finished production that meets international standards, without the friction of coordinating unfamiliar local logistics on your own.
+              </p>
+            </>
+          )}
+          {isSafeUrl(content?.imageUrl) && (
+            <img className="cms-block-image" src={content.imageUrl} alt={content.title || ''} loading="lazy" decoding="async" />
+          )}
         </div>
 
         <div className="full-service-pillars">
@@ -96,9 +117,9 @@ export default function FullService() {
         <div className="full-service-section-block process-block">
           <h2>The Pipeline</h2>
           <div className="full-service-process-grid">
-            {howWeWork.map((step, index) => (
+            {pipeline.map((step, index) => (
               <div key={step.title} className="full-service-process-card">
-                <span className="full-service-step">0{index + 1}</span>
+                <span className="full-service-step">{String(index + 1).padStart(2, '0')}</span>
                 <h4>{step.title}</h4>
                 <p>{step.text}</p>
               </div>
@@ -120,6 +141,19 @@ export default function FullService() {
           <p>
             If you&apos;re an agency or brand exploring Nepal for your next shoot, Kalpit Films can scope your production from first call to final delivery — reach out to start the conversation.
           </p>
+          {content?.linkLabel && isSafeUrl(content.linkUrl) && (
+            <p>
+              <a
+                className="cms-block-link"
+                href={content.linkUrl}
+                {...(/^https?:\/\//i.test(content.linkUrl)
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {content.linkLabel}
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </section>
