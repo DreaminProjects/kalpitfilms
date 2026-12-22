@@ -12,7 +12,8 @@ export default function Contact({ content }) {
     description: '',
     timeline: '',
     budget: '',
-    message: ''
+    message: '',
+    website: '' // honeypot — humans never see or fill this
   });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -56,20 +57,21 @@ export default function Contact({ content }) {
           description: formState.description,
           timeline: formState.timeline,
           budget: formState.budget,
-          message: formState.message
+          message: formState.message,
+          website: formState.website
         })
       });
       const data = await response.json();
       if (data.success) {
         setSubmitted(true);
-        setFormState({ name: '', email: '', phone: '', category: 'hiring', projectType: '', description: '', timeline: '', budget: '', message: '' });
+        setFormState({ name: '', email: '', phone: '', category: 'hiring', projectType: '', description: '', timeline: '', budget: '', message: '', website: '' });
       } else {
         const errorText = typeof data.error === 'object' ? JSON.stringify(data.error) : data.error;
-        alert("Something went wrong: " + (errorText || "Please check that the secure email server is running."));
+        alert("Something went wrong: " + (errorText || "Please try again.") + "\n\nYou can also email us directly at contact@kalpitfilms.com");
       }
     } catch (err) {
       console.error(err);
-      alert("Failed to send message. Please ensure the email proxy server is active.");
+      alert("Failed to send message. Please try again, or email us directly at contact@kalpitfilms.com");
     } finally {
       setSending(false);
     }
@@ -359,6 +361,10 @@ export default function Contact({ content }) {
                     placeholder="Describe your film production requirements, script synopsis, or fixer needs..."
                   ></textarea>
                 </div>
+                    {/* Honeypot: hidden from humans, bots fill it and get silently dropped */}
+                    <input type="text" name="website" value={formState.website} onChange={handleChange}
+                      tabIndex="-1" autoComplete="off" aria-hidden="true"
+                      style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }} />
 
                 <button type="submit" className="btn-primary submit-btn-v2" disabled={sending}>
                   {sending ? "Sending..." : "Submit Inquiry"}

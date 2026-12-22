@@ -92,7 +92,7 @@ const teamMembers = [
 
 export default function About() {
   const [activeCap, setActiveCap] = React.useState(null);
-  const [form, setForm] = React.useState({ name: '', email: '', phone: '', category: 'hiring', projectType: '', description: '', timeline: '', budget: '', message: '' });
+  const [form, setForm] = React.useState({ name: '', email: '', phone: '', category: 'hiring', projectType: '', description: '', timeline: '', budget: '', message: '', website: '' });
   const [formState, setFormState] = React.useState({ loading: false, success: null, error: null });
 
   const validateEmail = (email) => {
@@ -135,13 +135,14 @@ export default function About() {
           description: form.description,
           timeline: form.timeline,
           budget: form.budget,
-          message: form.message
+          message: form.message,
+          website: form.website
         })
       });
       const data = await resp.json();
       if (resp.ok) {
         setFormState({ loading: false, success: 'Message sent. We will reply soon.', error: null });
-        setForm({ name: '', email: '', phone: '', category: 'hiring', projectType: '', description: '', timeline: '', budget: '', message: '' });
+        setForm({ name: '', email: '', phone: '', category: 'hiring', projectType: '', description: '', timeline: '', budget: '', message: '', website: '' });
       } else {
         const errorText = typeof data.error === 'object' ? JSON.stringify(data.error) : data.error;
         setFormState({ loading: false, success: null, error: errorText || 'Failed to send message.' });
@@ -422,6 +423,9 @@ Whether you need a production partner or want to collaborate on something we're 
                   <textarea id="about-message" name="message" rows="5" className="form-textarea-v2" placeholder="Describe your film or production idea" value={form.message} onChange={handleInput}></textarea>
                 </div>
                 <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+              <input type="text" name="website" value={form.website} onChange={handleInput}
+                tabIndex="-1" autoComplete="off" aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }} />
                   <button type="submit" className="btn-primary" disabled={formState.loading}>{formState.loading ? 'Sending…' : 'Send Message'}</button>
                   {formState.success && <div className="form-success-msg">{formState.success}</div>}
                   {formState.error && <div className="form-error-msg">{formState.error}</div>}
