@@ -20,6 +20,11 @@ export const WEBSITE_BLOCK_TYPES = [
   'contact',
   'platform-cta',
   'text',
+  // Editor section templates (2026-12-22).
+  'image-text',
+  'video',
+  'file',
+  'cta',
 ];
 
 const BLOCK_TYPE_SET = new Set(WEBSITE_BLOCK_TYPES);
@@ -41,7 +46,11 @@ export const DEFAULT_THEME = {
 export const DEFAULT_BLOCK_STYLE = {
   backgroundColor: '', textColor: '', accentColor: '', headingFont: '', bodyFont: '',
   headingSize: null, bodySize: null, paddingTop: null, paddingBottom: null,
-  marginTop: null, marginBottom: null, alignment: '',
+  paddingLeft: null, paddingRight: null,
+  marginTop: null, marginBottom: null,
+  // Section dimensions (expand/contract in the editor); null = default.
+  widthPercent: null, maxWidth: null, minHeight: null, minHeightVh: null,
+  borderRadius: null, alignment: '',
 };
 const isHexColor = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 const readColor = (v) => (v === '' || v === undefined || v === null ? '' : isHexColor(v) ? v.toLowerCase() : null);
@@ -76,7 +85,10 @@ export function validateBlockStyle(raw) {
     style[f] = readFont(raw[f]); if (style[f] === null) return null;
   }
   const ranges = { headingSize: [16, 120], bodySize: [12, 32], paddingTop: [0, 240],
-    paddingBottom: [0, 240], marginTop: [0, 240], marginBottom: [0, 240] };
+    paddingBottom: [0, 240], paddingLeft: [0, 240], paddingRight: [0, 240],
+    marginTop: [0, 240], marginBottom: [0, 240],
+    widthPercent: [40, 100], maxWidth: [320, 2400], minHeight: [0, 2000],
+    minHeightVh: [40, 100], borderRadius: [0, 80] };
   for (const [f, [min, max]] of Object.entries(ranges)) {
     style[f] = readNum(raw[f], min, max); if (style[f] === undefined) return null;
   }
