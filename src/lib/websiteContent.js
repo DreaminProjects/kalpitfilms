@@ -24,6 +24,67 @@ export const WEBSITE_BLOCK_TYPES = [
 
 const BLOCK_TYPE_SET = new Set(WEBSITE_BLOCK_TYPES);
 
+export const WEBSITE_FONTS = ['', 'cormorant', 'outfit', 'playfair', 'montserrat',
+  'inter', 'poppins', 'lora', 'oswald', 'charm', 'courier', 'system'];
+export const FONT_STACKS = {
+  cormorant: "'Cormorant Garamond', Georgia, serif",
+  playfair: "'Playfair Display', Georgia, serif", lora: "'Lora', Georgia, serif",
+  outfit: "'Outfit', sans-serif", montserrat: "'Montserrat', sans-serif",
+  inter: "'Inter', sans-serif", poppins: "'Poppins', sans-serif",
+  oswald: "'Oswald', sans-serif", charm: "'Charm', cursive",
+  courier: "'Courier New', monospace", system: 'system-ui, sans-serif',
+};
+export const DEFAULT_THEME = {
+  primaryColor: '', accentColor: '', backgroundColor: '', textColor: '',
+  headingFont: '', bodyFont: '', textScale: 1, sectionGap: null,
+};
+export const DEFAULT_BLOCK_STYLE = {
+  backgroundColor: '', textColor: '', accentColor: '', headingFont: '', bodyFont: '',
+  headingSize: null, bodySize: null, paddingTop: null, paddingBottom: null,
+  marginTop: null, marginBottom: null, alignment: '',
+};
+const isHexColor = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+const readColor = (v) => (v === '' || v === undefined || v === null ? '' : isHexColor(v) ? v.toLowerCase() : null);
+const readFont = (v) => (v === '' || v === undefined || v === null ? '' : WEBSITE_FONTS.includes(v) ? v : null);
+const readNum = (v, min, max) => (v === null || v === undefined ? null
+  : typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max ? v : undefined);
+
+export function validateTheme(raw) {
+  if (raw === undefined || raw === null) return { ...DEFAULT_THEME };
+  if (typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const theme = {};
+  for (const f of ['primaryColor', 'accentColor', 'backgroundColor', 'textColor']) {
+    theme[f] = readColor(raw[f]); if (theme[f] === null) return null;
+  }
+  for (const f of ['headingFont', 'bodyFont']) {
+    theme[f] = readFont(raw[f]); if (theme[f] === null) return null;
+  }
+  theme.textScale = raw.textScale === undefined ? 1 : readNum(raw.textScale, 0.85, 1.3);
+  if (theme.textScale === null || theme.textScale === undefined) return null;
+  theme.sectionGap = readNum(raw.sectionGap, 0, 160);
+  if (theme.sectionGap === undefined) return null;
+  return theme;
+}
+export function validateBlockStyle(raw) {
+  if (raw === undefined || raw === null) return { ...DEFAULT_BLOCK_STYLE };
+  if (typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const style = {};
+  for (const f of ['backgroundColor', 'textColor', 'accentColor']) {
+    style[f] = readColor(raw[f]); if (style[f] === null) return null;
+  }
+  for (const f of ['headingFont', 'bodyFont']) {
+    style[f] = readFont(raw[f]); if (style[f] === null) return null;
+  }
+  const ranges = { headingSize: [16, 120], bodySize: [12, 32], paddingTop: [0, 240],
+    paddingBottom: [0, 240], marginTop: [0, 240], marginBottom: [0, 240] };
+  for (const [f, [min, max]] of Object.entries(ranges)) {
+    style[f] = readNum(raw[f], min, max); if (style[f] === undefined) return null;
+  }
+  style.alignment = raw.alignment ?? '';
+  if (!['', 'left', 'center', 'right'].includes(style.alignment)) return null;
+  return style;
+}
+
 const emptyBlock = (id, type) => ({
   id,
   type,
@@ -35,6 +96,7 @@ const emptyBlock = (id, type) => ({
   linkLabel: '',
   linkUrl: '',
   items: [],
+  style: { ...DEFAULT_BLOCK_STYLE },
 });
 
 // Mirrors the current homepage, in order. Empty fields/items mean "use the
@@ -132,6 +194,9 @@ function validateBlock(raw) {
     if (block[field] === null) return null;
   }
 
+  block.style = validateBlockStyle(raw.style);
+  if (block.style === null) return null;
+
   const itemIds = new Set();
   block.items = [];
   for (const rawItem of raw.items) {
@@ -172,10 +237,13 @@ export function validateWebsiteContent(payload) {
     blockIds.add(block.id);
     blocks.push(block);
   }
+  const theme = validateTheme(payload.theme);
+  if (theme === null) return null;
   return {
     version: payload.version ?? null,
     publishedAt: payload.publishedAt ?? null,
     blocks,
+    theme,
   };
 }
 
