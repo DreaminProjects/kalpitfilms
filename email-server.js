@@ -3,10 +3,12 @@ import cors from 'cors';
 import 'dotenv/config';
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.disable('x-powered-by');
+app.use(cors({ origin: [/^https:\/\/(www\.)?kalpitfilms\.com$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/] }));
+app.use(express.json({ limit: '64kb' }));
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TARGET_EMAIL = "kalpitfilms@gmail.com";
 
 if (!RESEND_API_KEY) {
@@ -16,9 +18,10 @@ if (!RESEND_API_KEY) {
 app.post('/api/send-email', async (req, res) => {
   const { name, email, message } = req.body;
 
-  if (!name || !email || !message) {
-    return res.status(400).json({ success: false, error: "Missing required fields" });
+  if (!name || String(name).length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email ?? '')) || !message || String(message).length > 5000) {
+    return res.status(400).json({ success: false, error: "Valid name, email and message (max 5000 chars) required" });
   }
+  if (!RESEND_API_KEY) return res.status(500).json({ success: false, error: "Email is not configured" });
 
   try {
     const formattedDate = new Date().toLocaleString('en-US', { timeZone: 'Asia/Kathmandu' });
@@ -31,7 +34,7 @@ app.post('/api/send-email', async (req, res) => {
       body: JSON.stringify({
         from: 'Kalpit Films Inquiry <contact@kalpitfilms.com>', // Verified custom sender domain
         to: TARGET_EMAIL,
-        subject: `New Inquiry from ${name} (Kalpit Films Website)`,
+        subject: `New Inquiry from ${escapeHtml(name)} (Kalpit Films Website)`,
         html: `
           <!DOCTYPE html>
           <html>
@@ -67,13 +70,13 @@ app.post('/api/send-email', async (req, res) => {
                   
                   <div class="field-row">
                     <div class="field-label">Sender Name</div>
-                    <div class="field-value">${name}</div>
+                    <div class="field-value">${escapeHtml(name)}</div>
                   </div>
                   
                   <div class="field-row">
                     <div class="field-label">Email Address</div>
                     <div class="field-value">
-                      <a href="mailto:${email}" style="color: #d97706; text-decoration: none;">${email}</a>
+                      <a href="mailto:${escapeHtml(email)}" style="color: #d97706; text-decoration: none;">${escapeHtml(email)}</a>
                     </div>
                   </div>
 
@@ -84,7 +87,7 @@ app.post('/api/send-email', async (req, res) => {
                   
                   <div class="message-box">
                     <div class="field-label" style="margin-bottom: 8px;">Message / Narrative Scope</div>
-                    <p class="message-text">${message}</p>
+                    <p class="message-text">${escapeHtml(message)}</p>
                   </div>
                 </div>
                 <div class="footer">
