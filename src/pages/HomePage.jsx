@@ -26,6 +26,18 @@ function blockWrapProps(block, theme, isLast) {
   if (st.marginTop !== null && st.marginTop !== undefined) style.marginTop = `${st.marginTop}px`;
   const gap = st.marginBottom ?? (isLast ? null : theme.sectionGap);
   if (gap !== null && gap !== undefined) style.marginBottom = `${gap}px`;
+  // Section dimensions from the editor (expand/contract). All optional;
+  // absent fields render exactly as before.
+  if (st.widthPercent) { style.width = `${st.widthPercent}%`; style.marginInline = 'auto'; }
+  if (st.maxWidth) { style.maxWidth = `${st.maxWidth}px`; style.marginInline = 'auto'; }
+  if (st.minHeightVh) style.minHeight = `${st.minHeightVh}vh`;
+  else if (st.minHeight) style.minHeight = `${st.minHeight}px`;
+  if (st.borderRadius) { style.borderRadius = `${st.borderRadius}px`; style.overflow = 'hidden'; }
+  if (st.paddingLeft !== null && st.paddingLeft !== undefined) style.paddingLeft = `${st.paddingLeft}px`;
+  if (st.paddingRight !== null && st.paddingRight !== undefined) style.paddingRight = `${st.paddingRight}px`;
+  if (st.minHeight || st.minHeightVh) {
+    style.display = 'flex'; style.flexDirection = 'column'; style.justifyContent = 'center';
+  }
   const data = {};
   if (st.paddingTop !== null && st.paddingTop !== undefined) { style['--cms-pad-top'] = `${st.paddingTop}px`; data['data-pad-top'] = ''; }
   if (st.paddingBottom !== null && st.paddingBottom !== undefined) { style['--cms-pad-bottom'] = `${st.paddingBottom}px`; data['data-pad-bottom'] = ''; }
@@ -52,6 +64,10 @@ function renderBlock(block, scrollToSection) {
     case 'films':
     case 'team':
     case 'text':
+    case 'image-text':
+    case 'video':
+    case 'file':
+    case 'cta':
     default:
       return <CmsBlock key={block.id} block={block} />;
   }

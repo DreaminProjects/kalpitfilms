@@ -34,3 +34,34 @@ test('unsafe theme/style values reject payload (static fallback stays)', () => {
     assert.equal(validateWebsiteContent({ blocks: [block({ style })] }), null);
   }
 });
+
+test('section dimensions: defaults, valid values, range rejection', () => {
+  const out = validateWebsiteContent({ blocks: [block()] });
+  assert.equal(out.blocks[0].style.widthPercent, null);
+  assert.equal(out.blocks[0].style.minHeight, null);
+  const sized = validateWebsiteContent({ blocks: [block({ style: {
+    widthPercent: 80, maxWidth: 960, minHeight: 420, minHeightVh: 100,
+    borderRadius: 24, paddingLeft: 16, paddingRight: 16 } })] });
+  assert.equal(sized.blocks[0].style.widthPercent, 80);
+  assert.equal(sized.blocks[0].style.maxWidth, 960);
+  assert.equal(sized.blocks[0].style.minHeightVh, 100);
+  assert.equal(sized.blocks[0].style.borderRadius, 24);
+  for (const style of [{ widthPercent: 20 }, { widthPercent: 140 }, { maxWidth: 100 },
+    { minHeight: -10 }, { minHeightVh: 200 }, { borderRadius: 200 },
+    { paddingLeft: 999 }]) {
+    assert.equal(validateBlockStyle(style), null, JSON.stringify(style));
+    // Invalid dimensions reject the payload -> static fallback stays.
+    assert.equal(validateWebsiteContent({ blocks: [block({ style })] }), null);
+  }
+});
+
+test('new section types validate; unknown types reject to fallback', () => {
+  for (const type of ['image-text', 'video', 'file', 'cta']) {
+    const out = validateWebsiteContent({ blocks: [block({
+      type, linkUrl: 'https://api.kalpitfilms.com/website/media/website/2026/12/0123456789abcdef-clip.mp4',
+      imageUrl: 'https://api.kalpitfilms.com/website/media/website/2026/12/0123456789abcdef-photo.png' })] });
+    assert.equal(out.blocks[0].type, type);
+  }
+  assert.equal(validateWebsiteContent({ blocks: [block({ type: 'banner' })] }), null);
+  assert.equal(validateWebsiteContent({ blocks: [block({ imageUrl: 'javascript:alert(1)' })] }), null);
+});
