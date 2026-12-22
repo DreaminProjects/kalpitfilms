@@ -14,13 +14,15 @@ Email contact@kalpitfilms.com with details.
 - `vercel.json` security headers: Content-Security-Policy (self + Google
   Fonts + Vimeo/YouTube embeds + platform CMS API), X-Frame-Options DENY,
   nosniff, Referrer-Policy, Permissions-Policy, HSTS.
-- Contact API (`api/send-email.js`): CORS allowlist (kalpitfilms.com,
-  www, this project's Vercel previews, local dev), input validation with
-  length caps, HTML-escaping of name/email/message in the outgoing email,
-  subject newline stripping, per-IP rate limit (5 messages / 15 min),
-  generic error responses (provider details are logged, not returned).
-- The local dev mail server (`email-server.js`) uses the same validation
-  and a restricted CORS allowlist; it is not deployed.
+- Contact API (`api/send-email.js` + `api/_email-templates.js`): CORS
+  allowlist (kalpitfilms.com, www, this project's Vercel previews, local
+  dev), input validation with length caps on every form field,
+  HTML-escaping of all user values in both outgoing emails (studio
+  inquiry + sender auto-reply), subject newline stripping, per-IP rate
+  limit (5 messages / 15 min), honeypot field, generic error responses
+  (provider details are never returned). Setup: `docs/EMAIL-RESEND.md`.
+- The local dev mail server (`email-server.js`) reuses the production
+  handler directly; it is not deployed.
 
 ## Dependency audit
 Run `npm audit` regularly and patch promptly.
