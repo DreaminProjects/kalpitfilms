@@ -121,3 +121,25 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Website Editor theme controls (global text scale + per-section overrides).
+   Only active when the editor sets values; defaults preserve the design. */
+:root{--kf-text-scale:1}
+body{font-family:var(--font-sans)}
+h1,h2,h3,.section-title,.footer-brand{font-family:var(--font-serif)}
+.section p,.section li,.cms-block-body p,.cms-block-card-content p,.info-page p{
+  font-size:calc(1.05rem * var(--kf-text-scale,1))}
+.cms-block-wrap[data-pad-top]>.section,.cms-block-wrap[data-pad-top]>.platform-cta,
+.cms-block-wrap[data-pad-top]>section{padding-top:var(--cms-pad-top)}
+.cms-block-wrap[data-pad-bottom]>.section,.cms-block-wrap[data-pad-bottom]>.platform-cta,
+.cms-block-wrap[data-pad-bottom]>section{padding-bottom:var(--cms-pad-bottom)}
+.cms-block-wrap[data-heading-size] h1,.cms-block-wrap[data-heading-size] h2,
+.cms-block-wrap[data-heading-size] .section-title,.cms-block-wrap[data-heading-size] .slide-title-line-v2{
+  font-size:var(--cms-heading-size)!important}
+.cms-block-wrap[data-body-size] p,.cms-block-wrap[data-body-size] li{
+  font-size:var(--cms-body-size)!important}
+.cms-block-wrap[data-align] .section-title-wrapper,
+.cms-block-wrap[data-align] .cms-block-body{margin-inline:auto}
+.cms-block-wrap[data-align="left"]{text-align:left}
+.cms-block-wrap[data-align="center"]{text-align:center}
+.cms-block-wrap[data-align="right"]{text-align:right}
