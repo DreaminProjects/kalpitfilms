@@ -172,7 +172,7 @@ export default function Contact({ content }) {
             <div className="details-item-v2">
               <h4 className="details-lbl-v2">Explore More</h4>
               <p className="details-val-v2">
-                <Link to="/offer/film-production">What We Do</Link> · <Link to="/offer/nepal-production-destination">International Production Services</Link>
+                <Link to="/#what-we-do">What We Do</Link> · <Link to="/offer/nepal-production-destination">International Production Services</Link>
               </p>
             </div>
 

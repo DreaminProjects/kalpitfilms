@@ -53,7 +53,7 @@ export default function FullService({ content }) {
     .filter(Boolean);
 
   return (
-    <section id="full-service" className="full-service-section">
+    <section id="what-we-do" className="full-service-section">
       <div className="container full-service-container">
         <div className="offers-header-v2 full-service-header">
           <span className="offers-subtitle-v2">{content?.eyebrow || 'Production Services'}</span>
