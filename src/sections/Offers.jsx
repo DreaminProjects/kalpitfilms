@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Offers.css';
 import { isSafeUrl } from '../lib/websiteContent.js';
+import { optimizedImage } from '../lib/images.js';
 
 const localFilmProductionImage = '/offers/film-production.jpeg';
 const nepalasproduction = '/offers/nepalasproduction.jpeg';
@@ -40,7 +41,7 @@ const offersData = [
     title: 'Development and Pre-Production',
     tag: 'Before the Camera, the Idea Has to Earn Its Shape',
     desc: 'We work with projects at their earliest and most fragile stage — before a schedule exists, sometimes before a script does — helping shape an idea into something that can actually be produced.',
-    image: 'https://images.unsplash.com/photo-1512314889357-e157c22f938d?w=600&h=400&fit=crop'
+    image: '/pictures/IMG_3820.jpeg'
   },
   {
     id: 5,
@@ -48,7 +49,7 @@ const offersData = [
     title: 'Music Video & Song Production',
     tag: 'From the Studio to the Screen.',
     desc: 'We work across both sides of a release — getting a song right, and getting the video that carries it — for artists, labels, and managers.',
-    image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&h=400&fit=crop'
+    image: '/pictures/IMG_6715.jpeg'
   },
   {
     id: 6,
@@ -72,7 +73,7 @@ const offersData = [
     title: 'Post Production',
     tag: 'Where we Re-Write the Story in Color, Sound, and Rhythm.',
     desc: 'We coordinate post-production across editing, color grading, sound, and final delivery, clearly distinguishing what we handle directly from what we manage through external specialists.',
-    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&h=400&fit=crop'
+    image: '/pictures/IMG_3825.jpeg'
   },
   {
     id: 9,
@@ -80,7 +81,7 @@ const offersData = [
     title: 'Documentaries',
     tag: 'Real Stories. Handled with Respect and Rigor.',
     desc: 'Compelling real-world human stories, cultural exploration, and nature expeditions capturing reality.',
-    image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&h=400&fit=crop'
+    image: '/pictures/river.jpg'
   },
   {
     id: 10,
@@ -88,7 +89,7 @@ const offersData = [
     title: 'Creative Networks & Collaborations',
     tag: 'The Wider Circle Behind Every Production',
     desc: 'Beyond our core production capabilities, we work with a wider creative network across photography, design, and performance — presented here honestly as collaborations, not in-house departments.',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop'
+    image: '/pictures/pic4.jpg'
   },
   {
     id: 11,
@@ -96,7 +97,7 @@ const offersData = [
     title: 'Workshops',
     tag: 'Building Skills the Same Way We Build Productions.',
     desc: 'We run workshops as both educational and practical creative-development programs — for individuals building skills and for teams preparing a specific project.',
-    image: 'https://images.unsplash.com/photo-1544928147-79a2dbc1f389?w=600&h=400&fit=crop'
+    image: '/gallery/staircase.jpg'
   },
   {
     id: 12,
@@ -104,7 +105,7 @@ const offersData = [
     title: 'Casting & Talent',
     tag: 'Faces That Belong to the Story.',
     desc: 'We provide casting for productions of every kind — from professional actors to authentic, non-professional faces found directly in the communities a story is set in.',
-    image: 'https://images.unsplash.com/photo-1517630800677-932d836ab680?w=600&h=400&fit=crop'
+    image: '/pictures/IMG_4133.jpeg'
   },
   {
     id: 13,
@@ -120,7 +121,7 @@ const offersData = [
     title: 'Theatre & Performance',
     tag: 'A Stage for Every Story.',
     desc: 'We produce theatre on stage and in public space — direction, staging, and performer coordination for formal productions, and street theatre built to reach audiences wherever they already are.',
-    image: 'https://images.unsplash.com/photo-1507676184212-d0330a151f84?w=600&h=400&fit=crop'
+    image: '/services/events.jpg'
   },
   {
     id: 15,
@@ -128,7 +129,7 @@ const offersData = [
     title: 'Social Impact & Awareness',
     tag: 'Stories That Are Meant to Change Something',
     desc: 'We produce content and live programming for organizations working to change minds, behavior, or policy — built for genuine reach, not just polish..',
-    image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&h=400&fit=crop'
+    image: '/gallery/ghat.jpg'
   },
 ];
 
@@ -185,7 +186,7 @@ export default function Offers({ content }) {
               style={{ cursor: item.linkUrl ? 'pointer' : 'default' }}
             >
               <div className="offer-image-wrapper-v2">
-                <img src={item.image} alt={`${item.title} - Kalpit Films Production Service`} loading="lazy" decoding="async" className="offer-img-v2" />
+                <img src={optimizedImage(item.image, 828)} width="828" height="552" alt={`${item.title} - Kalpit Films Production Service`} loading="lazy" decoding="async" className="offer-img-v2" />
                 <div className="offer-overlay-gradient-v2"></div>
               </div>
               <div className="offer-content-v2">

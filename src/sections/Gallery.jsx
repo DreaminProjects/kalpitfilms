@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { optimizedImage } from '../lib/images.js';
 import './Gallery.css';
 
 const galleryPhotos = [
@@ -281,7 +282,7 @@ export default function Gallery({ content }) {
               className="gallery-item-v2 animate-fade-in"
               onClick={() => setActivePhoto(photo)}
             >
-              <img src={photo.image} alt={photo.caption} loading="lazy" decoding="async" className="gallery-img-v2" />
+              <img src={optimizedImage(photo.image, 828)} width="828" height="552" alt={photo.caption} loading="lazy" decoding="async" className="gallery-img-v2" />
               <div className="gallery-item-overlay-v2">
                 <span className="gallery-zoom-icon-v2">&#65291;</span>
               </div>
@@ -295,7 +296,7 @@ export default function Gallery({ content }) {
         <div className="lightbox-v2" onClick={() => setActivePhoto(null)}>
           <button className="lightbox-close-v2" onClick={() => setActivePhoto(null)}>&times;</button>
           <div className="lightbox-content-v2" onClick={(e) => e.stopPropagation()}>
-            <img src={activePhoto.image} alt={activePhoto.caption} className="lightbox-img-v2" />
+            <img src={optimizedImage(activePhoto.image, 1600)} alt={activePhoto.caption} className="lightbox-img-v2" />
           </div>
         </div>
       )}

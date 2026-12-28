@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './Contact.css';
 import { isSafeUrl } from '../lib/websiteContent.js';
 
@@ -171,7 +172,7 @@ export default function Contact({ content }) {
             <div className="details-item-v2">
               <h4 className="details-lbl-v2">Explore More</h4>
               <p className="details-val-v2">
-                <a href="/offer/film-production">What We Do</a> · <a href="/offer/nepal-production-destination">International Production Services</a>
+                <Link to="/offer/film-production">What We Do</Link> · <Link to="/offer/nepal-production-destination">International Production Services</Link>
               </p>
             </div>
 
@@ -179,8 +180,6 @@ export default function Contact({ content }) {
               <a href="https://www.facebook.com/profile.php?id=61568543475592" target="_blank" rel="noopener noreferrer" className="social-txt-link-v2">Facebook</a>
               <a href="https://instagram.com/kalpitfilms" target="_blank" rel="noopener noreferrer" className="social-txt-link-v2">Instagram</a>
               <a href="https://www.youtube.com/channel/UC97qR3wKYv0RH01p6dELTuQ" target="_blank" rel="noopener noreferrer" className="social-txt-link-v2">YouTube</a>
-              <a href="https://vimeo.com" target="_blank" rel="noopener noreferrer" className="social-txt-link-v2">Vimeo</a>
-              <a href="https://imdb.com" target="_blank" rel="noopener noreferrer" className="social-txt-link-v2">IMDb</a>
             </div>
           </div>
 
