@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './HeroSlider.css';
 import { isSafeUrl } from '../lib/websiteContent.js';
+import { optimizedImage } from '../lib/images.js';
 
 const sliderSlides = [
   { id: 1, title: 'KALPIT FILMS', subtitle: '"I dream in 24fps"', image: '/pictures/Chabahil Bus.JPG', targetId: 'about' },
@@ -107,16 +108,18 @@ export default function HeroSlider({ scrollToSection, content }) {
                   playsInline
                   poster={slide.image}
                 />
-              ) : (
-                <img 
-                  src={slide.image} 
+              ) : (index === activeSlide || index === (activeSlide + 1) % slides.length) ? (
+                <img
+                  src={optimizedImage(slide.image, 1600)}
+                  width="1600"
+                  height="900"
                   alt={`${slide.title} - ${slide.subtitle} | Kalpit Films`} 
                   fetchPriority={index === 0 ? 'high' : 'auto'}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
-                  className="slide-image-v2" 
+                  className="slide-image-v2"
                 />
-              )}
+              ) : null}
               <div className="slide-overlay-v2"></div>
             </div>
             
