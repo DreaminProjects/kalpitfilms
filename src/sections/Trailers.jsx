@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import './Trailers.css';
+import { optimizedImage } from '../lib/images.js';
 
 const trailersData = [
   {
@@ -7,7 +8,7 @@ const trailersData = [
     title: 'ECHOES OF TOMORROW',
     director: 'Sarah Chen',
     year: '2024',
-    image: 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=600&auto=format&fit=crop',
+    image: '/landing/landing1.jpg',
     videoUrl: 'https://player.vimeo.com/video/22439234?autoplay=1'
   },
   {
@@ -15,7 +16,7 @@ const trailersData = [
     title: 'THE LAST MELODY',
     director: 'Leo Khan',
     year: '2023',
-    image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=600&auto=format&fit=crop',
+    image: '/pictures/pic1.jpg',
     videoUrl: 'https://player.vimeo.com/video/92846187?autoplay=1'
   },
   {
@@ -23,7 +24,7 @@ const trailersData = [
     title: 'SHADOWFALL',
     director: 'Ales R.',
     year: '2023',
-    image: 'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=600&auto=format&fit=crop',
+    image: '/pictures/pic2.jpg',
     videoUrl: 'https://player.vimeo.com/video/113841869?autoplay=1'
   },
   {
@@ -31,7 +32,7 @@ const trailersData = [
     title: 'HORIZON\'S EDGE',
     director: 'Sophie Chen',
     year: '2022',
-    image: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=600&auto=format&fit=crop',
+    image: '/gallery/mountain.jpg',
     videoUrl: 'https://player.vimeo.com/video/80836567?autoplay=1'
   },
   {
@@ -39,7 +40,7 @@ const trailersData = [
     title: 'THE WIND\'S PATH',
     director: 'Anya Sharma',
     year: '2025',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600&auto=format&fit=crop',
+    image: '/pictures/river.jpg',
     videoUrl: 'https://player.vimeo.com/video/285908078?autoplay=1'
   },
   {
@@ -47,7 +48,7 @@ const trailersData = [
     title: 'KATHMANDU ECHOES',
     director: 'Sam T.',
     year: '2024',
-    image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600&auto=format&fit=crop',
+    image: '/gallery/temple.jpg',
     videoUrl: 'https://player.vimeo.com/video/512967675?autoplay=1'
   }
 ];
@@ -92,7 +93,7 @@ export default function Trailers({ onPlayVideo }) {
               onClick={() => onPlayVideo(trailer)}
             >
               <div className="trailer-card-media-v2">
-                <img src={trailer.image} alt={trailer.title} className="trailer-card-img-v2" />
+                <img src={optimizedImage(trailer.image, 828)} width="828" height="552" alt={trailer.title} loading="lazy" decoding="async" className="trailer-card-img-v2" />
                 <div className="trailer-card-overlay-v2">
                   <div className="trailer-play-icon-v2">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="trailer-play-svg-v2">

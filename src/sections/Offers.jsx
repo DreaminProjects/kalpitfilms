@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Offers.css';
 import { isSafeUrl } from '../lib/websiteContent.js';
-import { optimizedImage } from '../lib/images.js';
+import { optimizedImage, resolveImage } from '../lib/images.js';
 
 const localFilmProductionImage = '/offers/film-production.jpeg';
 const nepalasproduction = '/offers/nepalasproduction.jpeg';
@@ -141,15 +141,24 @@ export default function Offers({ content }) {
   // ("/offer/film-production") or a full external URL.
   const cmsOffers = (content?.items || [])
     .filter((item) => item.title)
-    .map((item, index) => ({
+    .map((item, index) => {
+      // Match the built-in offer by slug/title so a missing or hotlinked
+      // CMS image falls back to that offer's local still (e.g. Theatre &
+      // Performance -> /services/events.jpg), never a dead external URL.
+      const slug = (item.linkUrl || '').replace(/^\/?(offer\/)?/, '');
+      const matched = offersData.find((o) => o.slug === slug)
+        || offersData.find((o) => o.title.toLowerCase() === item.title.trim().toLowerCase())
+        || offersData[index % offersData.length];
+      return {
       id: item.id,
       title: item.title,
       tag: item.subtitle || '',
       desc: item.body || '',
-      image: item.imageUrl || offersData[index % offersData.length].image,
+      image: resolveImage(item.imageUrl, matched.image),
       linkUrl: item.linkUrl || '',
       linkLabel: item.linkLabel || '',
-    }));
+      };
+    });
   const offers = cmsOffers.length
     ? cmsOffers
     : offersData.map((item) => ({ ...item, linkUrl: item.slug, linkLabel: '' }));

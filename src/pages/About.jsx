@@ -1,12 +1,13 @@
 import React from 'react';
 import './About.css';
+import { optimizedImage } from '../lib/images.js';
 
 const capabilities = [
   {
     id: 1,
     title: 'Preproduction',
     desc: 'Script analysis, location scouting, budget allocations, casting calls, and conceptual storyboards.',
-    bgImage: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=800&auto=format&fit=crop',
+    bgImage: '/pictures/IMG_3820.jpeg',
     intro: '',
     bodyCopy: [],
     keyCapabilities: [],
@@ -16,7 +17,7 @@ const capabilities = [
     id: 2,
     title: 'Filming & Documentaries',
     desc: 'High-contrast landscape recording, documentaries, and full scale cinema shoots using high-end lens rigs.',
-    bgImage: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=800&auto=format&fit=crop',
+    bgImage: '/offers/film-production.jpeg',
     intro: 'We produce feature and short films — some entirely our own, others in collaboration with Nepali and international filmmakers — at any stage from script development through to distribution and release.',
     bodyCopy: [
       'Kalpit Films works both sides of the camera. We develop and produce our own feature and short film projects, and we partner with other filmmakers and production companies who need a collaborator at a specific stage — writing, financing conversations, casting, the shoot itself, post, or getting a finished film in front of an audience.',
@@ -39,7 +40,7 @@ const capabilities = [
     id: 3,
     title: 'Production Management',
     desc: 'Managing logistics, securing local fixers, obtaining government filming permissions, and drone coordination.',
-    bgImage: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=800&auto=format&fit=crop',
+    bgImage: '/pictures/IMG_4133.jpeg',
     intro: '',
     bodyCopy: [],
     keyCapabilities: [],
@@ -49,7 +50,7 @@ const capabilities = [
     id: 4,
     title: 'Postproduction & Grading',
     desc: 'Offline video edits, foley and sound design, HDR color tuning, and visual effects integration.',
-    bgImage: 'https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?q=80&w=800&auto=format&fit=crop',
+    bgImage: '/pictures/IMG_3825.jpeg',
     intro: '',
     bodyCopy: [],
     keyCapabilities: [],
@@ -235,7 +236,7 @@ export default function About() {
               <div key={cap.id} className="capability-card-wrapper animate-fade-in">
                 <div 
                   className="capability-card-v2"
-                  style={{ '--bg-image': `url(${cap.bgImage})` }}
+                  style={{ '--bg-image': `url(${optimizedImage(cap.bgImage, 828)})` }}
                   onClick={() => setActiveCap(cap)}
                   role="button"
                   tabIndex="0"
@@ -257,7 +258,7 @@ export default function About() {
             <div className="capability-modal-content" onClick={(e) => e.stopPropagation()}>
               <button className="capability-modal-close" onClick={() => setActiveCap(null)} aria-label="Close modal">&times;</button>
               <div className="capability-modal-img-wrapper">
-                <img src={activeCap.bgImage} alt={activeCap.title} className="capability-modal-img" />
+                <img src={optimizedImage(activeCap.bgImage, 1200)} alt={activeCap.title} className="capability-modal-img" loading="lazy" decoding="async" />
                 <div className="capability-modal-img-overlay"></div>
               </div>
               <div className="capability-modal-info">

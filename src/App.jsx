@@ -24,14 +24,17 @@ function AppContent({ theme, toggleTheme, setTheme }) {
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace('#', '');
-      const timer = setTimeout(() => {
+      // Retry while CMS blocks replace the fallback layout, so direct
+      // entry to /#what-we-do (and in-app clicks) land on the section
+      // instead of staying at the top after the layout shifts.
+      const timers = [100, 500, 1200].map((delay, i) => setTimeout(() => {
         const element = document.getElementById(id);
         if (element) {
           const top = element.getBoundingClientRect().top + window.pageYOffset - 80;
-          window.scrollTo({ top, behavior: 'smooth' });
+          window.scrollTo({ top, behavior: i === 0 ? 'smooth' : 'auto' });
         }
-      }, 200);
-      return () => clearTimeout(timer);
+      }, delay));
+      return () => timers.forEach(clearTimeout);
     }
     window.scrollTo(0, 0);
     return undefined;

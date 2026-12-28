@@ -166,6 +166,19 @@ function readString(value) {
   return value;
 }
 
+// Dead/hotlinked stock photos saved in the CMS (Unsplash) are dropped so
+// each section falls back to its local in-repo still instead of a broken
+// or slow external image.
+function readImageUrl(value) {
+  const url = readUrl(value);
+  if (url === null || url === '') return url;
+  try {
+    const { hostname } = new URL(url);
+    if (/(^|\.)unsplash\.com$/i.test(hostname)) return '';
+  } catch { /* relative path: keep */ }
+  return url;
+}
+
 function readUrl(value) {
   const url = readString(value);
   if (url === null) return null;
@@ -183,7 +196,7 @@ function validateItem(raw) {
     if (item[field] === null) return null;
   }
   for (const field of ['imageUrl', 'linkUrl']) {
-    item[field] = readUrl(raw[field]);
+    item[field] = field === 'imageUrl' ? readImageUrl(raw[field]) : readUrl(raw[field]);
     if (item[field] === null) return null;
   }
   return item;
@@ -202,7 +215,7 @@ function validateBlock(raw) {
     if (block[field] === null) return null;
   }
   for (const field of ['imageUrl', 'linkUrl']) {
-    block[field] = readUrl(raw[field]);
+    block[field] = field === 'imageUrl' ? readImageUrl(raw[field]) : readUrl(raw[field]);
     if (block[field] === null) return null;
   }
 

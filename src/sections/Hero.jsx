@@ -37,7 +37,7 @@ export default function Hero() {
           loop 
           muted 
           playsInline
-          poster="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1920&auto=format&fit=crop"
+          poster="/gallery/mountain.jpg"
         >
           <source 
             src="https://assets.mixkit.co/videos/preview/mixkit-timelapse-of-clouds-over-snowy-mountain-peaks-41865-large.mp4" 
